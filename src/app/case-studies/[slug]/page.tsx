@@ -22,7 +22,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <section className="pb-14 pt-[70px]">
+      <section className="page-hero pb-14 pt-[70px]">
         <div className="wrap">
           <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/case-studies", label: "Case Studies" }, { label: c.org }]} />
           <Reveal>

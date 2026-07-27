@@ -23,7 +23,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="pb-14 pt-[70px]">
+      <section className="page-hero pb-14 pt-[70px]">
         <div className="wrap">
           <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/how-we-help", label: "How We Help" }, { label: p.name }]} />
           <Reveal>

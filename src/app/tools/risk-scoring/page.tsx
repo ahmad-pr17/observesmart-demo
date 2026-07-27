@@ -43,7 +43,7 @@ export default function RiskScoringPage() {
 
   return (
     <>
-      <section className="pb-6 pt-[70px]">
+      <section className="page-hero pb-6 pt-[70px]">
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[0.05em] text-muted">
             <Link href="/" className="hover:text-blue-deep">Home</Link>

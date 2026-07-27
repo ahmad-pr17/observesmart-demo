@@ -1,45 +1,56 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import NumberFlow from "@number-flow/react";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Counts up to `value` when scrolled into view.
- * `prefix`/`suffix` frame the number; non-numeric values render as-is.
+ * Animated number that rolls from 0 → `value` when scrolled into view,
+ * powered by NumberFlow. Uses a manual viewport check (reliable for
+ * above-the-fold elements, unlike whileInView).
  */
 export function CountUp({
   value,
   prefix = "",
   suffix = "",
-  duration = 1.4,
   className,
 }: {
   value: number;
   prefix?: string;
   suffix?: string;
-  duration?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(reduce ? value : 0);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (!inView || reduce) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value, duration, reduce]);
+    if (reduce) {
+      setShown(true);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduce]);
 
   return (
     <span ref={ref} className={className}>
-      {prefix}
-      {display.toLocaleString("en-US")}
-      {suffix}
+      <NumberFlow value={shown ? value : 0} prefix={prefix} suffix={suffix} />
     </span>
   );
 }

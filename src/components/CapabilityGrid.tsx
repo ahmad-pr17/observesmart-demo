@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PRODUCTS, type Product } from "@/lib/content";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import { TiltCard } from "./TiltCard";
 
 function oneLine(p: Product) {
   return `${p.promise} ${p.promiseAccent}`;
@@ -12,10 +13,11 @@ export function CapabilityGrid({ products = PRODUCTS }: { products?: Product[] }
     <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p, i) => (
         <Reveal delay={Math.min(i * 0.05, 0.35)} key={p.slug}>
+          <TiltCard>
           <Link
             href={`/products/${p.slug}`}
-            className={`group block h-full rounded-[var(--radius-card)] border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/40 hover:shadow-[var(--shadow-soft)] ${
-              p.tag ? "border-blue/25 bg-gradient-to-b from-blue/[0.05] to-blue/[0.02]" : "border-hairline bg-surface"
+            className={`group relative block h-full overflow-hidden rounded-[var(--radius-card)] border p-6 shadow-[var(--shadow-soft)] transition-[border-color,box-shadow] duration-200 hover:border-blue/40 hover:shadow-[var(--shadow-lift)] ${
+              p.tag ? "border-blue/25 bg-gradient-to-b from-blue/[0.06] to-blue/[0.01]" : "border-hairline bg-gradient-to-b from-white to-[#f5f8fc]"
             }`}
           >
             {p.tag ? (
@@ -34,6 +36,7 @@ export function CapabilityGrid({ products = PRODUCTS }: { products?: Product[] }
               <Icon name="arrowRight" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
           </Link>
+          </TiltCard>
         </Reveal>
       ))}
     </div>

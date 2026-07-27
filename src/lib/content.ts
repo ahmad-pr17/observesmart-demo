@@ -4,6 +4,7 @@ export const NAV = [
   { href: "/behavioral-health", label: "Behavioral Health" },
   { href: "/acute-care", label: "Acute Care" },
   { href: "/how-we-help", label: "How We Help" },
+  { href: "/experience", label: "Live Demo" },
   { href: "/tools", label: "AI Tools" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },

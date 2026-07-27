@@ -1,5 +1,6 @@
 "use client";
 
+import NumberFlow from "@number-flow/react";
 import { useMemo, useState } from "react";
 
 function Slider({
@@ -31,7 +32,6 @@ function Slider({
   );
 }
 
-const money = (n: number) => Math.round(n).toLocaleString("en-US");
 
 export function ROICalculator() {
   const [census, setCensus] = useState(60);
@@ -59,15 +59,15 @@ export function ROICalculator() {
         <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-white/60">Estimated annual savings</div>
         <div className="mt-2 font-mono text-[clamp(42px,6.5vw,62px)] font-medium leading-[1.05] tracking-[-0.03em] tabular-nums">
           <span className="text-[0.5em] text-sky">$</span>
-          {money(annual)}
+          <NumberFlow value={Math.round(annual)} />
         </div>
         <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-2 text-left">
           <div className="border-t border-white/15 pt-3.5">
-            <div className="font-mono text-[22px] tabular-nums">${money(daily)}</div>
+            <div className="font-mono text-[22px] tabular-nums"><NumberFlow value={Math.round(daily)} prefix="$" /></div>
             <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.05em] text-white/60">Savings / day</div>
           </div>
           <div className="border-t border-white/15 pt-3.5">
-            <div className="font-mono text-[22px] tabular-nums">{Math.round(avoided * 10) / 10}</div>
+            <div className="font-mono text-[22px] tabular-nums"><NumberFlow value={Math.round(avoided * 10) / 10} /></div>
             <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.05em] text-white/60">1:1 days avoided / day</div>
           </div>
         </div>

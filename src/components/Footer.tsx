@@ -16,9 +16,9 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/about", label: "About" },
       { href: "/case-studies", label: "Case Studies" },
+      { href: "/experience", label: "Live Demo" },
       { href: "/news", label: "News" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/learn-more", label: "Book a demo" },
     ],
   },
   {

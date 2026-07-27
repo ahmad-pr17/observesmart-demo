@@ -45,7 +45,7 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="pt-[70px] pb-14">
+    <section className="page-hero pt-[70px] pb-14">
       <div className="wrap">
         {crumb && <Breadcrumb items={crumb} />}
         <Reveal>

@@ -31,7 +31,7 @@ const BADGES = [
 export default function Page() {
   return (
     <>
-      <section className="pb-14 pt-[70px]">
+      <section className="page-hero pb-14 pt-[70px]">
         <div className="wrap">
           <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Trust & Security" }]} />
           <Reveal>

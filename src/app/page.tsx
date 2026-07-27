@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ProximityDiagram } from "@/components/ProximityDiagram";
+import { HeroDevices } from "@/components/HeroDevices";
 import { ProofBand } from "@/components/ProofBand";
 import { CapabilityGrid } from "@/components/CapabilityGrid";
 import { DemoForm } from "@/components/DemoForm";
 import { TrustStrip } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
+import { Testimonials } from "@/components/Testimonials";
 import { Icon } from "@/components/Icon";
 import { MARKETS_SERVED } from "@/lib/content";
 
@@ -23,36 +24,46 @@ const CTA_POINTS = [
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="pb-[68px] pt-[74px]">
-        <div className="wrap grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+      {/* HERO — glossy, dark, 3D device cluster */}
+      <section className="relative overflow-hidden bg-ink pb-[110px] pt-[88px] text-white">
+        {/* animated background glow */}
+        <div className="glow-blob glow-anim" style={{ width: 560, height: 560, left: -140, top: -160, background: "radial-gradient(circle, rgba(28,127,196,.4), transparent 70%)" }} />
+        <div className="glow-blob glow-anim" style={{ width: 460, height: 460, right: -100, bottom: -180, background: "radial-gradient(circle, rgba(240,130,0,.22), transparent 70%)", animationDelay: "2s" }} />
+        {/* faint gauge line motif */}
+        <div className="pointer-events-none absolute inset-x-0 top-[70px] h-3 opacity-[0.15]" style={{ background: "repeating-linear-gradient(to right, rgba(255,255,255,.6) 0 1px, transparent 1px 22px)", maskImage: "linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent)" }} />
+
+        <div className="wrap relative z-10 grid items-center gap-16 lg:grid-cols-[1.02fr_0.98fr]">
           <Reveal>
-            <span className="inline-flex items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.08em] text-blue-deep">
+            <span className="inline-flex items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.08em] text-sky">
               <span className="h-[1.5px] w-[26px] bg-brand" /> The observation that can&apos;t be faked
             </span>
-            <h1 className="mt-6 text-[clamp(38px,5.2vw,60px)]">
-              Patient safety rounds, <span className="text-blue">verified by proximity</span> — not by a signature.
+            <h1 className="mt-6 text-[clamp(40px,5.4vw,64px)] text-white">
+              Patient safety rounds, <span className="text-sky">verified by proximity</span> — not by a signature.
             </h1>
-            <p className="mt-[22px] max-w-[30em] text-[19px] text-muted">
+            <p className="mt-[22px] max-w-[32em] text-[19px] text-white/70">
               A safety observation only records when staff are physically within range of the patient. No more falsified or
               “pencil-whipped” rounds — the single biggest failure point in inpatient monitoring, closed.
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link href="/learn-more" className="btn btn-primary">Book a demo</Link>
-              <Link href="#mechanism" className="btn btn-ghost">See how it works</Link>
+              <Link href="/experience" className="btn border border-white/25 text-white transition-colors hover:border-white/50 hover:bg-white/10">Try the live demo</Link>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.05em] text-muted">
+            <div className="mt-9 flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.05em] text-white/55">
               <span className="inline-flex items-center gap-2 font-medium">
-                <Icon name="shieldCheck" className="h-[15px] w-[15px] text-blue" /> HITRUST Certified
+                <Icon name="shieldCheck" className="h-[15px] w-[15px] text-sky" /> HITRUST Certified
               </span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-2 font-medium">
-                <Icon name="shield" className="h-[15px] w-[15px] text-blue" /> HIPAA Compliant
+                <Icon name="shield" className="h-[15px] w-[15px] text-sky" /> HIPAA Compliant
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-2 font-medium">
+                <Icon name="check" className="h-[15px] w-[15px] text-sky" /> 2B+ verified observations
               </span>
             </div>
           </Reveal>
           <Reveal delay={0.15}>
-            <ProximityDiagram />
+            <HeroDevices />
           </Reveal>
         </div>
       </section>
@@ -83,6 +94,28 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* EXPLAINER VIDEO */}
+      <section className="pb-[76px]">
+        <div className="wrap">
+          <div className="mx-auto mb-8 max-w-[34em] text-center">
+            <span className="kicker justify-center">See it in motion</span>
+            <h2 className="mt-4 text-[clamp(28px,3.6vw,40px)]">A verified check, start to finish.</h2>
+          </div>
+          <Reveal className="mx-auto max-w-[960px]">
+            <video
+              className="w-full rounded-[20px] border border-hairline shadow-[var(--shadow-soft)]"
+              src="/proximity.mp4"
+              poster="/proximity-poster.png"
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label="Animation: a staff device and a patient wearable confirm proximity, and the safety observation is verified and logged."
+            />
+          </Reveal>
         </div>
       </section>
 
@@ -125,17 +158,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIAL */}
+      {/* TESTIMONIALS */}
       <section className="py-[76px]">
         <div className="wrap">
-          <Reveal className="mx-auto max-w-[820px] text-center">
-            <span className="block font-display text-[60px] leading-[0] text-blue" aria-hidden="true">“</span>
-            <blockquote className="font-display text-[clamp(24px,3.4vw,34px)] font-normal leading-[1.3]">
-              Rogers has seen a 50% reduction of inpatient incidents since implementation.
-            </blockquote>
-            <p className="mt-6 font-sans text-[15px] text-muted">
-              <strong className="font-semibold text-ink">Adam El-Ali</strong> · VP, Clinical Technology Systems · Rogers Behavioral Health
-            </p>
+          <Reveal>
+            <Testimonials />
           </Reveal>
         </div>
       </section>

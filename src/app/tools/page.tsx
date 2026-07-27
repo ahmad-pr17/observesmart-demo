@@ -19,7 +19,7 @@ const TOOLS: { href: string; icon: IconName; name: string; desc: string; tag?: s
 export default function ToolsPage() {
   return (
     <>
-      <section className="pb-14 pt-[70px]">
+      <section className="page-hero pb-14 pt-[70px]">
         <div className="wrap">
           <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "AI Tools" }]} />
           <Reveal>

@@ -18,14 +18,10 @@ const POINTS = [
 export default function Page() {
   return (
     <>
-      <section className="pt-[70px]">
+      <section className="page-hero pb-[76px] pt-[70px]">
         <div className="wrap">
           <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Book a demo" }]} />
-        </div>
-      </section>
-
-      <section className="pb-[76px] pt-3">
-        <div className="wrap grid items-start gap-[52px] lg:grid-cols-2">
+          <div className="mt-6 grid items-start gap-[52px] lg:grid-cols-2">
           <Reveal>
             <span className="kicker">Book a demo</span>
             <h2 className="mt-4 text-[clamp(30px,4vw,44px)]">See a proximity-verified round in about 30 minutes.</h2>
@@ -44,6 +40,7 @@ export default function Page() {
           <Reveal delay={0.12}>
             <DemoForm />
           </Reveal>
+          </div>
         </div>
       </section>
 
